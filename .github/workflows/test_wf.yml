@@ -1,0 +1,13 @@
+name: Test Workflow
+
+on:
+  workflow_dispatch: # Allows manual triggering
+
+jobs:
+  test_checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: hashcode404/reusable_gh_actions/.github/actions/checkout@main
+      - name: List files
+        run: ls -la

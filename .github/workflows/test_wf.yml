@@ -3,6 +3,9 @@ name: Test Workflow
 on:
   workflow_dispatch: # Allows manual triggering
 
+permissions:
+  contents: read
+
 jobs:
   test_checkout:
     runs-on: ubuntu-latest

@@ -95,7 +95,7 @@ export function IntroCard() {
                 </p>
 
                 <p className="text-neutral-400 mt-2 mb-6">
-                    Flutter Developer and Release Engineer with nearly 4 years of experience in mobile application development, CI/CD workflows, release management, and deployment automation. Strong expertise in Flutter, build pipelines, version control, Firebase, app publishing, and performance optimization. Experienced in delivering scalable, production-ready applications while collaborating across development and operations teams to ensure stable, efficient software releases.
+                Flutter Developer with 4 years of experience designing and shipping cross-platform mobile applications, from multi-vendor marketplaces to offline-first POS systems used across 20+ restaurant locations. Skilled in state management (GetX, Bloc, Provider, Riverpod), Clean Architecture and MVVM patterns, Firebase, and third-party API integrations including payment gateways and Google Maps. Comfortable owning a feature from architecture through to production release, with hands-on CI/CD and deployment experience that reduces friction between development and shipping.
 
                 </p>
             </motion.div>
@@ -348,18 +348,9 @@ export function ExperienceCard() {
                     </p>
 
                     <ul className="text-neutral-300 text-sm space-y-2">
-                        <li>• Managed end-to-end mobile application release lifecycle for Android and iOS, ensuring stable and production-ready
-                            deployments.</li>
-                        <li>• Designed, maintained, and optimized CI/CD pipelines using Bamboo, GitHub Actions, and Fastlane to automate
-                            build, code signing, testing, and deployment workflows.</li>
-                        <li>• Automated application versioning, build configuration, and release processes, improving deployment consistency
-                            and reducing manual effort.</li>
-                        <li>• Managed Firebase App Distribution, Firebase Crashlytics, Google Play Console, and App Store Connect for beta
-                            testing, monitoring, and production releases.</li>
-                        <li>• Collaborated with development, QA, and product teams to coordinate release schedules, troubleshoot build failures,
-                            and ensure release readiness.</li>
-                        <li>• Monitored release health, analyzed deployment issues, and continuously improved CI/CD workflows to enhance
-                            release reliability and developer productivity.</li>
+                        <li>• Managed end-to-end mobile release lifecycle for Android and iOS, designing and maintaining CI/CD pipelines (Bamboo, GitHub Actions, Fastlane) to automate build, code signing, and deployment.</li>
+                        <li>• Automated versioning and build configuration, and managed Firebase App Distribution, Play Console, and App Store Connect for beta testing and production releases.</li>
+                        <li>• Collaborated with development, QA, and product teams to coordinate release schedules, troubleshoot build failures, and continuously improve release reliability.</li>
                     </ul>
                 </div>
 

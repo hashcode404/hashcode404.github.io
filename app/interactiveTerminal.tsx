@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { CornerDownLeft, Github, Linkedin, Mail, MapPin, Instagram } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Instagram } from "lucide-react";
 
 type Entry = {
   id: number;
@@ -345,6 +345,12 @@ export default function InteractiveTerminal() {
     outputEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [entries]);
 
+  useEffect(() => {
+    if (!booting && window.matchMedia("(pointer: fine)").matches) {
+      inputRef.current?.focus();
+    }
+  }, [booting]);
+
   const runCommand = (rawCommand: string) => {
     const command = rawCommand.trim();
     if (!command) return;
@@ -400,7 +406,7 @@ export default function InteractiveTerminal() {
               <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
             </div>
-            <p className="font-mono text-xs text-neutral-500">visitor@pranav: ~/portfolio</p>
+            <p className="font-mono text-xs text-neutral-500">pranav@portfolio: ~/portfolio</p>
             <span className="w-10" aria-hidden="true" />
           </div>
 
@@ -426,39 +432,34 @@ export default function InteractiveTerminal() {
             <div className="space-y-5" aria-live="polite">
               {entries.map((entry) => (
                 <div key={entry.id}>
-                  <p className="break-all text-neutral-200"><span className="text-green-400">visitor@pranav:~$</span> {entry.command}</p>
+                  <p className="break-all text-neutral-200"><span className="text-green-400">pranav@portfolio ~ %</span> {entry.command}</p>
                   <div className="mt-1 pl-0.5">{entry.output}</div>
                 </div>
               ))}
-              <div ref={outputEndRef} />
             </div>
+
+            <form onSubmit={handleSubmit} onClick={() => inputRef.current?.focus()} className="mt-5 flex items-center gap-2 font-mono">
+              <label htmlFor="terminal-input" className="shrink-0 text-xs text-green-400 sm:text-sm">pranav@portfolio ~ %</label>
+              <div className="relative min-w-0 flex-1">
+                <input
+                  ref={inputRef}
+                  id="terminal-input"
+                  value={input}
+                  onChange={(event) => setInput(event.target.value)}
+                  onKeyDown={handleKeyDown}
+                  autoComplete="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  aria-label="Enter a portfolio command"
+                  className="min-w-0 w-full bg-transparent font-mono text-sm text-neutral-100 outline-none caret-green-300"
+                  style={input ? undefined : { caretColor: "transparent" }}
+                />
+                {input.length === 0 && <span aria-hidden="true" className="terminal-prompt-cursor pointer-events-none absolute left-0 top-1/2 h-4 w-2 -translate-y-1/2 bg-green-300" />}
+              </div>
+            </form>
+            <div ref={outputEndRef} />
           </div>
-
-          <form onSubmit={handleSubmit} className="flex shrink-0 items-center gap-2 border-t border-white/5 bg-black/20 px-4 py-3 sm:px-7">
-            <label htmlFor="terminal-input" className="shrink-0 font-mono text-xs text-green-400 sm:text-sm">visitor@pranav:~$</label>
-            <input
-              ref={inputRef}
-              id="terminal-input"
-              value={input}
-              onChange={(event) => setInput(event.target.value)}
-              onKeyDown={handleKeyDown}
-              autoComplete="off"
-              autoCapitalize="off"
-              spellCheck={false}
-              aria-label="Enter a portfolio command"
-              className="min-w-0 flex-1 bg-transparent font-mono text-sm text-neutral-100 outline-none placeholder:text-neutral-600"
-              placeholder="type a command..."
-            />
-            <button type="submit" aria-label="Run command" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-green-500/10 text-green-300 transition hover:bg-green-500/20 hover:text-green-200">
-              <CornerDownLeft size={17} />
-            </button>
-          </form>
         </section>
-
-        <footer className="flex flex-wrap items-center justify-between gap-2 px-1 pt-3 text-[11px] text-neutral-600">
-          <span>Built with Next.js · React · curiosity</span>
-          <span>↑ / ↓ history <span className="mx-1 text-neutral-700">·</span> Tab autocomplete <span className="mx-1 text-neutral-700">·</span> Ctrl+L clear</span>
-        </footer>
       </div>
     </main>
   );

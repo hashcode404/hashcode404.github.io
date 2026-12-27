@@ -68,6 +68,10 @@ body {
   color: #86efac;
 }
 
+.terminal-prompt-cursor {
+  animation: blink-fast 1s step-end infinite;
+}
+
 .boot-status {
   animation: blink-fast 0.8s step-end infinite;
 }

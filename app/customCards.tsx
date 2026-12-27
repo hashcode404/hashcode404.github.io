@@ -1,9 +1,14 @@
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Mail, Download, Github, Linkedin, Instagram, MapPin } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import TerminalCommand from "./terminalCommand";
 
+declare global {
+    interface Window {
+        gtag?: (...args: unknown[]) => void;
+    }
+}
 
 const trackEvent = (action: string, label: string) => {
     if (typeof window !== "undefined" && window.gtag) {
@@ -619,7 +624,7 @@ export function ContactCard() {
 
 
             <h2 className="text-3xl font-bold text-white mb-6">
-                Let's Connect
+                Let&apos;s Connect
             </h2>
 
             <p className="text-green-400 mb-4">$ location --current</p>

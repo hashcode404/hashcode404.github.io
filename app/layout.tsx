@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Pranav P | Portfolio",
-  description: "Portfolio of Pranav P",
+  description: "Explore Pranav P's developer portfolio through an interactive terminal.",
   icons: {
     icon: "/icon.svg",
   },
@@ -33,6 +33,7 @@ export default function RootLayout({
       >
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-6L4YYJFC9Q" />
         <Script
+          id="google-analytics-init"
           dangerouslySetInnerHTML={{
             __html: `
             window.dataLayer = window.dataLayer || [];
